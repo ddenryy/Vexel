@@ -4,18 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vexel — Лучшее бесплатное расширение для Modrinth</title>
-  <meta name="description" content="Vexel — лучшее бесплатное расширение для Modrinth с полной покраской интерфейса, 7 GPU-эффектами фона, Minecraft-Тетрисом, турбо-пресетами JVM и автообновлениями." />
+  <link rel="icon" type="image/png" href="./vexel-icon.png" />
+  <meta name="description" content="Vexel — лучшее полностью бесплатное расширение для Modrinth с покраской интерфейса, 7 GPU-эффектами фона, бэкапами миров, чистильщиком кэша, Minecraft-Тетрисом и автообновлениями." />
   <style>
     :root {
-      --bg: #0c0d11;
-      --bg-card: #14161e;
-      --bg-card-hover: #1a1d27;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #0a0b0f;
+      --bg-card: rgba(18, 20, 28, 0.78);
+      --bg-card-hover: rgba(25, 28, 39, 0.88);
+      --border: rgba(255, 122, 0, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.08);
       --brand: #ff7a00;
       --brand-2: #ff9d2e;
-      --brand-glow: rgba(255, 122, 0, 0.35);
+      --brand-glow: rgba(255, 122, 0, 0.4);
       --text: #f3f5f8;
-      --muted: #9aa3b2;
+      --muted: #a1aab9;
       --green: #4ade80;
     }
 
@@ -28,17 +30,40 @@
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(900px 480px at 50% -120px, rgba(255, 122, 0, 0.22), transparent 65%),
-        radial-gradient(600px 420px at 85% 20%, rgba(255, 157, 46, 0.10), transparent 60%),
+        radial-gradient(900px 520px at 50% -110px, rgba(255, 122, 0, 0.25), transparent 65%),
+        radial-gradient(640px 440px at 85% 22%, rgba(255, 157, 46, 0.12), transparent 60%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    #vexel-silk-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .vexel-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 122, 0, 0.09), transparent 55%),
+        linear-gradient(180deg, rgba(10, 11, 15, 0.35) 0%, rgba(10, 11, 15, 0.82) 100%);
     }
 
     .container {
-      max-width: 1040px;
+      position: relative;
+      z-index: 2;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -47,37 +72,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .logo {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1.35rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-decoration: none;
       color: var(--text);
     }
 
-    .logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+    .logo-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      padding: 2px;
       background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      color: #0d0e12;
-      box-shadow: 0 6px 20px var(--brand-glow);
+      box-shadow: 0 6px 22px var(--brand-glow);
+      flex-shrink: 0;
+    }
+
+    .logo-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0d0e13;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
     }
 
     .nav-links a {
@@ -94,21 +126,43 @@
 
     .hero {
       text-align: center;
-      padding: 78px 0 56px;
+      padding: 64px 0 52px;
+    }
+
+    .hero-emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 22px;
+      padding: 5px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ff7a00, #ffb347 55%, #ff5500);
+      box-shadow:
+        0 0 44px rgba(255, 122, 0, 0.55),
+        0 18px 42px rgba(0, 0, 0, 0.72);
+    }
+
+    .hero-emblem img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      object-fit: cover;
+      background: #0d0e13;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(255, 122, 0, 0.12);
-      border: 1px solid rgba(255, 122, 0, 0.32);
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid rgba(255, 122, 0, 0.36);
       color: var(--brand-2);
       font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
     }
 
     .pill-dot {
@@ -120,7 +174,7 @@
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5.5vw, 3.85rem);
+      font-size: clamp(2.3rem, 5.4vw, 3.75rem);
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -134,10 +188,10 @@
     }
 
     .subtitle {
-      max-width: 650px;
+      max-width: 680px;
       margin: 0 auto 34px;
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
     }
 
     .cta-row {
@@ -175,16 +229,17 @@
       padding: 15px 24px;
       border-radius: 14px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       color: var(--text);
       font-weight: 700;
       font-size: 1rem;
       text-decoration: none;
+      backdrop-filter: blur(10px);
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .btn-secondary:hover {
-      border-color: rgba(255, 122, 0, 0.45);
+      border-color: rgba(255, 122, 0, 0.5);
       background: var(--bg-card-hover);
     }
 
@@ -195,21 +250,23 @@
 
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 16px;
-      padding: 24px 0 56px;
+      padding: 24px 0 52px;
     }
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
       padding: 22px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
     }
 
     .card:hover {
-      border-color: rgba(255, 122, 0, 0.38);
+      border-color: rgba(255, 122, 0, 0.45);
+      background: var(--bg-card-hover);
       transform: translateY(-2px);
     }
 
@@ -231,9 +288,10 @@
     .install-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 28px;
       margin-bottom: 56px;
+      backdrop-filter: blur(12px);
     }
 
     .install-box h2 {
@@ -248,22 +306,22 @@
     }
 
     .step {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       padding: 16px;
     }
 
     .step-num {
       display: inline-grid;
       place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(255, 122, 0, 0.18);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(255, 122, 0, 0.2);
       color: var(--brand-2);
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       margin-bottom: 8px;
     }
 
@@ -277,7 +335,7 @@
     }
 
     footer {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-soft);
       padding: 26px 0 40px;
       text-align: center;
       color: var(--muted);
@@ -295,10 +353,15 @@
   </style>
 </head>
 <body>
+  <canvas id="vexel-silk-bg" aria-hidden="true"></canvas>
+  <div class="vexel-vignette" aria-hidden="true"></div>
+
   <div class="container">
     <header>
       <a class="logo" href="#">
-        <span class="logo-badge">V</span>
+        <span class="logo-avatar">
+          <img src="./vexel-icon.png" alt="Vexel" />
+        </span>
         <span>VEXEL</span>
       </a>
       <nav class="nav-links">
@@ -310,13 +373,16 @@
 
     <main>
       <section class="hero">
+        <div class="hero-emblem">
+          <img src="./vexel-icon.png" alt="Vexel" />
+        </div>
         <div class="pill">
           <span class="pill-dot"></span>
-          <span id="version-badge">Последняя версия: v1.0.5 • Полностью бесплатно</span>
+          <span id="version-badge">Последняя версия: v1.0.6 • Полностью бесплатно</span>
         </div>
         <h1>Лучшее бесплатное расширение для Modrinth — <span>Vexel</span></h1>
         <p class="subtitle">
-          Полностью бесплатное расширение для Modrinth App: полная покраска интерфейса и иконок, 7 отборных GPU-эффектов фона, турбо-пресеты JVM, встроенный Minecraft-Тетрис с Топ-10 мира и автообновления.
+          Полностью бесплатное расширение для Modrinth App: фирменный чёрно-оранжевый стиль, полная покраска интерфейса, 7 GPU-эффектов фона с автопаузой в игре, бэкапы миров в .zip, чистильщик кэша, звуки интерфейса, статистика и Minecraft-Тетрис с Топ-10 мира.
         </p>
         <div class="cta-row">
           <a
@@ -349,17 +415,27 @@
         <article class="card">
           <div class="card-icon">🎨</div>
           <h3>Полная покраска и темы</h3>
-          <p>Настройка любых кнопок, панелей, градиентов и каждой иконки меню по отдельности. Обмен темами по коду VEXEL1:...</p>
+          <p>Настройка любых кнопок, панелей, градиентов и каждой иконки меню по отдельности, плюс звуки кликов в настройках.</p>
         </article>
         <article class="card">
           <div class="card-icon">✨</div>
-          <h3>7 отборных GPU-шейдеров</h3>
-          <p>Аппаратные WebGL-эффекты фона (Liquid Silk, Aurora, Matrix, Neural Mesh, Water Caustics, Nebula, Lava) с реакцией на курсор и минимальной нагрузкой.</p>
+          <h3>7 GPU-эффектов + автопауза</h3>
+          <p>Аппаратные WebGL-шейдеры фона с реакцией на курсор автоматически ставятся на паузу, пока запущен Minecraft — 0% нагрузки в игре.</p>
         </article>
         <article class="card">
           <div class="card-icon">🧱</div>
           <h3>Minecraft-Тетрис и Топ-10</h3>
-          <p>Мини-игра из алмазов, золота, изумрудов и TNT с общей онлайн-таблицей Топ-10 и привязкой к твоему нику Minecraft.</p>
+          <p>Мини-игра с текстурами Minecraft, общей онлайн-таблицей Топ-10, головами скинов для Топ-3 и привязкой к твоему нику.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">💾</div>
+          <h3>Бэкап миров и чистка кэша</h3>
+          <p>Резервная копия любого мира в .zip в один клик и безопасный чистильщик старых логов и кэша с подробным списком и подтверждением.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📊</div>
+          <h3>Статистика и Discord</h3>
+          <p>Счётчик времени в игре, сборок, модов и скриншотов в библиотеке, плюс аккуратный статус Vexel в Discord.</p>
         </article>
       </section>
 
@@ -389,6 +465,114 @@
   </div>
 
   <script>
+    // Live Vexel Liquid Silk WebGL backdrop (matching the extension's signature shader)
+    (function initVexelSilk() {
+      const canvas = document.getElementById('vexel-silk-bg');
+      if (!canvas) return;
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
+      if (!gl) return;
+
+      const vsSrc = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+      const fsSrc = `
+        precision highp float;
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform vec2 uMouse;
+
+        void main() {
+          vec2 uv = gl_FragCoord.xy / max(uRes, vec2(1.0));
+          float aspect = uRes.x / max(uRes.y, 1.0);
+          vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+          vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0);
+          float t = uTime;
+
+          vec2 q = p * 1.55 + m * 0.35;
+          for (int i = 1; i <= 4; i++) {
+            float fi = float(i);
+            q.x += 0.36 / fi * sin(fi * 2.3 * q.y + t * (0.48 + fi * 0.11) + fi * 1.1);
+            q.y += 0.36 / fi * cos(fi * 2.1 * q.x - t * (0.42 + fi * 0.09) + fi * 0.7);
+          }
+
+          float ridge1 = abs(sin(q.x * 1.75 + q.y * 1.35));
+          float ridge2 = abs(cos(q.x * 1.25 - q.y * 1.85 + t * 0.28));
+          float silk1 = pow(1.0 - min(ridge1, 1.0), 3.4);
+          float silk2 = pow(1.0 - min(ridge2, 1.0), 4.0);
+          float body = 0.5 + 0.5 * sin(q.x + q.y + t * 0.32);
+
+          vec3 accent = vec3(1.0, 0.478, 0.0);
+          vec3 deep = vec3(0.18, 0.06, 0.02);
+          vec3 hi = vec3(1.0, 0.80, 0.46);
+
+          vec3 col = mix(deep * 0.65, accent * 0.24, body);
+          col += accent * silk1 * 0.72;
+          col += hi * silk2 * 0.42;
+          col += hi * pow(silk1 * silk2, 0.7) * 0.95;
+
+          float md = length(p - m);
+          col += accent * exp(-md * 3.8) * 0.16;
+
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+      }
+
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return;
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const locP = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(locP);
+      gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uMouse = gl.getUniformLocation(prog, 'uMouse');
+
+      let mx = 0.5, my = 0.5;
+      window.addEventListener('pointermove', (e) => {
+        mx = e.clientX / Math.max(1, window.innerWidth);
+        my = 1.0 - e.clientY / Math.max(1, window.innerHeight);
+      }, { passive: true });
+
+      function resize() {
+        const w = Math.max(1, Math.floor(window.innerWidth * 0.65));
+        const h = Math.max(1, Math.floor(window.innerHeight * 0.65));
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const t0 = performance.now();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (document.hidden) return;
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, (now - t0) * 0.001);
+        gl.uniform2f(uMouse, mx, my);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // Auto-fetch latest release metadata from GitHub
     (async function () {
       try {
         const res = await fetch('https://api.github.com/repos/ddenryy/Vexel/releases/latest', {

@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Успокойся, ты с Vexel</title>
+  <link rel="icon" type="image/png" href="./vexel-icon.png" />
   <style>
     :root {
-      --bg: #0b0c10;
-      --card: #14161e;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #0a0b0f;
+      --card: rgba(18, 20, 28, 0.84);
+      --border: rgba(255, 122, 0, 0.25);
       --brand: #ff7a00;
       --brand-2: #ffb347;
       --text: #f5f7fa;
-      --muted: #98a2b3;
+      --muted: #a1aab9;
     }
 
     * {
@@ -31,31 +32,51 @@
       background:
         radial-gradient(760px 460px at 50% 42%, rgba(255, 122, 0, 0.28), transparent 65%),
         var(--bg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #vexel-silk-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
     }
 
     .card {
+      position: relative;
+      z-index: 2;
       max-width: 640px;
       width: 100%;
       text-align: center;
       padding: 48px 36px;
-      border-radius: 24px;
+      border-radius: 26px;
       background: var(--card);
       border: 1px solid var(--border);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
     }
 
     .badge {
-      width: 68px;
-      height: 68px;
+      width: 84px;
+      height: 84px;
       margin: 0 auto 24px;
-      border-radius: 18px;
+      padding: 4px;
+      border-radius: 22px;
       background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      color: #0b0c10;
-      font-weight: 900;
-      font-size: 2rem;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 12px 34px rgba(255, 122, 0, 0.42);
+      box-shadow: 0 12px 36px rgba(255, 122, 0, 0.45);
+    }
+
+    .badge img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      object-fit: cover;
+      background: #0d0e13;
     }
 
     h1 {
@@ -99,11 +120,91 @@
   </style>
 </head>
 <body>
+  <canvas id="vexel-silk-bg" aria-hidden="true"></canvas>
   <main class="card">
-    <div class="badge">V</div>
+    <div class="badge">
+      <img src="./vexel-icon.png" alt="Vexel" />
+    </div>
     <h1>Успокойся, ты с <span>Vexel</span></h1>
     <p>Никаких подписок не нужно — у тебя уже есть лучшее полностью бесплатное расширение для Modrinth.</p>
     <a class="btn" href="./">На главную Vexel</a>
   </main>
+
+  <script>
+    (function initVexelSilk() {
+      const canvas = document.getElementById('vexel-silk-bg');
+      if (!canvas) return;
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
+      if (!gl) return;
+
+      const vsSrc = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+      const fsSrc = `
+        precision highp float;
+        uniform vec2 uRes;
+        uniform float uTime;
+        void main() {
+          vec2 uv = gl_FragCoord.xy / max(uRes, vec2(1.0));
+          float aspect = uRes.x / max(uRes.y, 1.0);
+          vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+          float t = uTime;
+          vec2 q = p * 1.55;
+          for (int i = 1; i <= 4; i++) {
+            float fi = float(i);
+            q.x += 0.36 / fi * sin(fi * 2.3 * q.y + t * (0.48 + fi * 0.11) + fi * 1.1);
+            q.y += 0.36 / fi * cos(fi * 2.1 * q.x - t * (0.42 + fi * 0.09) + fi * 0.7);
+          }
+          float ridge1 = abs(sin(q.x * 1.75 + q.y * 1.35));
+          float ridge2 = abs(cos(q.x * 1.25 - q.y * 1.85 + t * 0.28));
+          float silk1 = pow(1.0 - min(ridge1, 1.0), 3.4);
+          float silk2 = pow(1.0 - min(ridge2, 1.0), 4.0);
+          float body = 0.5 + 0.5 * sin(q.x + q.y + t * 0.32);
+          vec3 accent = vec3(1.0, 0.478, 0.0);
+          vec3 deep = vec3(0.18, 0.06, 0.02);
+          vec3 hi = vec3(1.0, 0.80, 0.46);
+          vec3 col = mix(deep * 0.65, accent * 0.24, body) + accent * silk1 * 0.72 + hi * silk2 * 0.42 + hi * pow(silk1 * silk2, 0.7) * 0.95;
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `;
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+      }
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return;
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const locP = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(locP);
+      gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      function resize() {
+        canvas.width = Math.max(1, Math.floor(window.innerWidth * 0.65));
+        canvas.height = Math.max(1, Math.floor(window.innerHeight * 0.65));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      const t0 = performance.now();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (document.hidden) return;
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, (now - t0) * 0.001);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>
