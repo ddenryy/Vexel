@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com https://vexel-tetris.matveikamish.workers.dev; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="no-referrer" />
   <title>Vexel — Лучшее бесплатное расширение для Modrinth</title>
   <link rel="icon" type="image/png" href="./vexel-icon.png" />
@@ -475,7 +475,7 @@
         </div>
         <div class="pill">
           <span class="pill-dot"></span>
-          <span id="version-badge">Последняя версия: v1.3.0 • Полностью бесплатно</span>
+          <span id="version-badge">Последняя версия: v1.3.1 • Полностью бесплатно</span>
         </div>
         <h1><span data-i18n="hero_title_prefix" style="background:none;-webkit-text-fill-color:var(--text);">Лучшее бесплатное расширение для Modrinth — </span><span>Vexel</span></h1>
         <p class="subtitle" data-i18n="hero_subtitle">
@@ -522,7 +522,7 @@
               </svg>
             </span>
             <div>
-              <span id="stat-version-val" class="stat-value">v1.3.0</span>
+              <span id="stat-version-val" class="stat-value">v1.3.1</span>
               <span class="stat-label" data-i18n="stat_latest">Последняя версия</span>
             </div>
           </div>
@@ -789,7 +789,7 @@
         },
       };
 
-      const releaseInfo = { tag: 'v1.3.0', mb: null, totalDownloads: 21, releasesCount: 11 };
+      const releaseInfo = { tag: 'v1.3.1', mb: null, totalDownloads: 21, releasesCount: 12 };
       try {
         const cachedDl = parseInt(localStorage.getItem('vexel-site-downloads') || '', 10);
         if (Number.isFinite(cachedDl) && cachedDl > releaseInfo.totalDownloads) {
@@ -908,11 +908,27 @@
 
       (async function fetchReleasesAndDownloads() {
         try {
-          const res = await fetch('https://api.github.com/repos/ddenryy/Vexel/releases?per_page=100', {
-            headers: { Accept: 'application/vnd.github+json' },
-          });
-          if (!res.ok) return;
-          const list = await res.json();
+          let list = null;
+          for (const endpoint of [
+            'https://vexel-tetris.matveikamish.workers.dev/updates/changelog',
+            'https://api.github.com/repos/ddenryy/Vexel/releases?per_page=100',
+          ]) {
+            try {
+              const res = await fetch(endpoint, {
+                headers: endpoint.includes('api.github.com')
+                  ? { Accept: 'application/vnd.github+json' }
+                  : {},
+              });
+              if (!res.ok) continue;
+              const data = await res.json();
+              if (Array.isArray(data) && data.length > 0) {
+                list = data;
+                break;
+              }
+            } catch {
+              // try next endpoint
+            }
+          }
           if (!Array.isArray(list) || list.length === 0) return;
 
           let sumDownloads = 0;
