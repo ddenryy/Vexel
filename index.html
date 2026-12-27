@@ -282,6 +282,65 @@
       font-size: 0.88rem;
     }
 
+    .stats-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto 14px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .stat-pill.highlight {
+      border-color: rgba(255, 122, 0, 0.42);
+      background: linear-gradient(135deg, rgba(255, 122, 0, 0.14), rgba(22, 24, 34, 0.82));
+      box-shadow: 0 8px 24px rgba(255, 122, 0, 0.14);
+    }
+
+    .stat-pill:hover {
+      border-color: rgba(255, 122, 0, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 122, 0, 0.16);
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
@@ -440,6 +499,45 @@
           >
             Все версии на GitHub
           </a>
+        </div>
+        <div class="stats-strip" aria-live="polite">
+          <div class="stat-pill highlight">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+            </span>
+            <div>
+              <span id="downloads-count" class="stat-value">21</span>
+              <span class="stat-label" data-i18n="stat_downloads">Всего скачиваний</span>
+            </div>
+          </div>
+
+          <div class="stat-pill">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2Z" />
+              </svg>
+            </span>
+            <div>
+              <span id="stat-version-val" class="stat-value">v1.2.0</span>
+              <span class="stat-label" data-i18n="stat_latest">Последняя версия</span>
+            </div>
+          </div>
+
+          <div class="stat-pill">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </span>
+            <div>
+              <span id="releases-count" class="stat-value">11</span>
+              <span class="stat-label" data-i18n="stat_releases">Вышло обновлений</span>
+            </div>
+          </div>
         </div>
         <p id="release-meta" class="meta-line">
           Windows 10 / 11 (64-bit) • Портативный запуск без установки • Все сборки Modrinth App подхватываются автоматически
@@ -625,6 +723,9 @@
             'Полностью бесплатное расширение для Modrinth App: фирменный чёрно-оранжевый стиль, полная покраска интерфейса, 7 GPU-эффектов фона с автопаузой в игре, бэкапы миров в .zip, чистильщик кэша, звуки интерфейса, статистика и Minecraft-Тетрис с защищённым Топ-10 мира.',
           cta_download: '⬇ Скачать Vexel.exe (Windows)',
           cta_releases: 'Все версии на GitHub',
+          stat_downloads: 'Всего скачиваний',
+          stat_latest: 'Последняя версия',
+          stat_releases: 'Вышло обновлений',
           f1_title: 'Автообновления',
           f1_desc:
             'Новые версии Vexel скачиваются в фоне с проверкой SHA-256 и устанавливаются одним кликом — больше не нужно перекачивать файл вручную.',
@@ -659,6 +760,9 @@
             'Completely free open-source extension for Modrinth App: full UI & icon recoloring, 7 GPU WebGL background effects with auto-pause in-game, 1-click .zip world backups, safe cache cleaner, UI click sounds, stats, and Minecraft Tetris with a protected global Top-10.',
           cta_download: '⬇ Download Vexel.exe (Windows)',
           cta_releases: 'All Releases on GitHub',
+          stat_downloads: 'Total Downloads',
+          stat_latest: 'Latest Version',
+          stat_releases: 'Releases Shipped',
           f1_title: 'Auto-Updates',
           f1_desc:
             'New Vexel releases download in the background with mandatory SHA-256 verification and install in one click.',
@@ -685,7 +789,15 @@
         },
       };
 
-      const releaseInfo = { tag: 'v1.2.0', mb: null };
+      const releaseInfo = { tag: 'v1.2.0', mb: null, totalDownloads: 21, releasesCount: 11 };
+      try {
+        const cachedDl = parseInt(localStorage.getItem('vexel-site-downloads') || '', 10);
+        if (Number.isFinite(cachedDl) && cachedDl > releaseInfo.totalDownloads) {
+          releaseInfo.totalDownloads = cachedDl;
+        }
+      } catch {
+        // ignore storage errors
+      }
       let currentLang = 'ru';
       try {
         const saved = localStorage.getItem('vexel-site-lang');
@@ -698,9 +810,39 @@
         // ignore storage errors
       }
 
+      let animatedDownloads = 0;
+      let countAnimRaf = 0;
+      function animateDownloadsTo(target) {
+        const el = document.getElementById('downloads-count');
+        if (!el) return;
+        const from = animatedDownloads;
+        const start = performance.now();
+        const duration = 650;
+        if (countAnimRaf) cancelAnimationFrame(countAnimRaf);
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(from + (target - from) * eased);
+          animatedDownloads = val;
+          el.textContent = val.toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US');
+          if (t < 1) {
+            countAnimRaf = requestAnimationFrame(step);
+          }
+        }
+        countAnimRaf = requestAnimationFrame(step);
+      }
+
       function renderReleaseMeta() {
         const badge = document.getElementById('version-badge');
         const meta = document.getElementById('release-meta');
+        const verStat = document.getElementById('stat-version-val');
+        const relStat = document.getElementById('releases-count');
+        const dlStat = document.getElementById('downloads-count');
+        if (verStat) verStat.textContent = releaseInfo.tag;
+        if (relStat) relStat.textContent = releaseInfo.releasesCount.toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US');
+        if (dlStat && animatedDownloads > 0) {
+          dlStat.textContent = releaseInfo.totalDownloads.toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US');
+        }
         if (badge) {
           badge.textContent =
             currentLang === 'ru'
@@ -748,15 +890,52 @@
         });
       });
 
-      applyLang(currentLang);
+      const downloadBtnEl = document.getElementById('download-btn');
+      if (downloadBtnEl) {
+        downloadBtnEl.addEventListener('click', () => {
+          releaseInfo.totalDownloads += 1;
+          animateDownloadsTo(releaseInfo.totalDownloads);
+          try {
+            localStorage.setItem('vexel-site-downloads', String(releaseInfo.totalDownloads));
+          } catch {
+            // ignore
+          }
+        });
+      }
 
-      (async function fetchLatest() {
+      applyLang(currentLang);
+      animateDownloadsTo(releaseInfo.totalDownloads);
+
+      (async function fetchReleasesAndDownloads() {
         try {
-          const res = await fetch('https://api.github.com/repos/ddenryy/Vexel/releases/latest', {
+          const res = await fetch('https://api.github.com/repos/ddenryy/Vexel/releases?per_page=100', {
             headers: { Accept: 'application/vnd.github+json' },
           });
           if (!res.ok) return;
-          const rel = await res.json();
+          const list = await res.json();
+          if (!Array.isArray(list) || list.length === 0) return;
+
+          let sumDownloads = 0;
+          for (const r of list) {
+            if (Array.isArray(r.assets)) {
+              for (const a of r.assets) {
+                if (typeof a.download_count === 'number') {
+                  sumDownloads += a.download_count;
+                }
+              }
+            }
+          }
+          releaseInfo.releasesCount = list.length;
+          if (sumDownloads > 0) {
+            releaseInfo.totalDownloads = Math.max(releaseInfo.totalDownloads, sumDownloads);
+            try {
+              localStorage.setItem('vexel-site-downloads', String(releaseInfo.totalDownloads));
+            } catch {
+              // ignore
+            }
+          }
+
+          const rel = list.find((r) => !r.draft && !r.prerelease) || list[0];
           const exe = (rel.assets || []).find((a) => a.name.toLowerCase().endsWith('.exe'));
           const btn = document.getElementById('download-btn');
 
@@ -775,8 +954,9 @@
             }
           }
           renderReleaseMeta();
+          animateDownloadsTo(releaseInfo.totalDownloads);
         } catch {
-          // fallback URL already set
+          // fallback values already shown
         }
       })();
     })();
