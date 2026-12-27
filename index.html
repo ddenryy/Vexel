@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>Vexel — Лучшее бесплатное расширение для Modrinth</title>
   <link rel="icon" type="image/png" href="./vexel-icon.png" />
   <meta name="description" content="Vexel — лучшее полностью бесплатное расширение для Modrinth с покраской интерфейса, 7 GPU-эффектами фона, бэкапами миров, чистильщиком кэша, Minecraft-Тетрисом и автообновлениями." />
@@ -378,7 +380,7 @@
         </div>
         <div class="pill">
           <span class="pill-dot"></span>
-          <span id="version-badge">Последняя версия: v1.0.6 • Полностью бесплатно</span>
+          <span id="version-badge">Последняя версия: v1.0.8 • Полностью бесплатно</span>
         </div>
         <h1>Лучшее бесплатное расширение для Modrinth — <span>Vexel</span></h1>
         <p class="subtitle">
@@ -588,7 +590,12 @@
         if (rel.tag_name && badge) {
           badge.textContent = `Последняя версия: ${rel.tag_name} • Полностью бесплатно • Автообновления`;
         }
-        if (exe && btn) {
+        if (
+          exe &&
+          btn &&
+          typeof exe.browser_download_url === 'string' &&
+          exe.browser_download_url.startsWith('https://github.com/ddenryy/Vexel/releases/download/')
+        ) {
           btn.href = exe.browser_download_url;
           const mb = exe.size ? (exe.size / (1024 * 1024)).toFixed(1) : null;
           if (mb && meta) {
