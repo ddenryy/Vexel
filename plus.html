@@ -119,17 +119,51 @@
       transform: translateY(-2px);
       filter: brightness(1.06);
     }
+
+    .lang-switch {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 5;
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(18, 20, 28, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #0b0c10;
+    }
   </style>
 </head>
 <body>
   <canvas id="vexel-silk-bg" aria-hidden="true"></canvas>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
   <main class="card">
     <div class="badge">
       <img src="./vexel-icon.png" alt="Vexel" />
     </div>
-    <h1>Успокойся, ты с <span>Vexel</span></h1>
-    <p>Никаких подписок не нужно — у тебя уже есть лучшее полностью бесплатное расширение для Modrinth.</p>
-    <a class="btn" href="./">На главную Vexel</a>
+    <h1><span id="plus-title-prefix" style="background:none;-webkit-text-fill-color:var(--text);">Успокойся, ты с </span><span>Vexel</span></h1>
+    <p id="plus-desc">Никаких подписок не нужно — у тебя уже есть лучшее полностью бесплатное расширение для Modrinth.</p>
+    <a id="plus-btn" class="btn" href="./">На главную Vexel</a>
   </main>
 
   <script>
@@ -206,6 +240,53 @@
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       requestAnimationFrame(frame);
+    })();
+
+    (function initPlusLang() {
+      const DICT = {
+        ru: {
+          title: 'Успокойся, ты с Vexel',
+          prefix: 'Успокойся, ты с ',
+          desc: 'Никаких подписок не нужно — у тебя уже есть лучшее полностью бесплатное расширение для Modrinth.',
+          btn: 'На главную Vexel',
+        },
+        en: {
+          title: 'Relax, you are on Vexel',
+          prefix: 'Relax, you are on ',
+          desc: 'No subscriptions needed — you already have the best completely free extension for Modrinth.',
+          btn: 'Back to Vexel Home',
+        },
+      };
+      let lang = 'ru';
+      try {
+        const saved = localStorage.getItem('vexel-site-lang');
+        if (saved === 'ru' || saved === 'en') lang = saved;
+        else if (navigator.language && !/^(ru|be|kk)/i.test(navigator.language)) lang = 'en';
+      } catch {}
+
+      function apply(next) {
+        lang = next === 'en' ? 'en' : 'ru';
+        const p = DICT[lang];
+        document.documentElement.lang = lang;
+        document.title = p.title;
+        const pre = document.getElementById('plus-title-prefix');
+        const desc = document.getElementById('plus-desc');
+        const btn = document.getElementById('plus-btn');
+        if (pre) pre.textContent = p.prefix;
+        if (desc) desc.textContent = p.desc;
+        if (btn) btn.textContent = p.btn;
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+        try {
+          localStorage.setItem('vexel-site-lang', lang);
+        } catch {}
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.addEventListener('click', () => apply(b.getAttribute('data-lang') || 'ru'));
+      });
+      apply(lang);
     })();
   </script>
 </body>

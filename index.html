@@ -126,6 +126,38 @@
       color: var(--text);
     }
 
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #0b0c10;
+    }
+
     .hero {
       text-align: center;
       padding: 64px 0 52px;
@@ -367,9 +399,13 @@
         <span>VEXEL</span>
       </a>
       <nav class="nav-links">
-        <a href="#features">Возможности</a>
-        <a href="#install">Установка</a>
-        <a href="https://github.com/ddenryy/Vexel/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="#features" data-i18n="nav_features">Возможности</a>
+        <a href="#install" data-i18n="nav_install">Установка</a>
+        <a href="https://github.com/ddenryy/Vexel/releases" target="_blank" rel="noopener" data-i18n="nav_releases">Релизы</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
       </nav>
     </header>
 
@@ -380,17 +416,18 @@
         </div>
         <div class="pill">
           <span class="pill-dot"></span>
-          <span id="version-badge">Последняя версия: v1.0.8 • Полностью бесплатно</span>
+          <span id="version-badge">Последняя версия: v1.0.9 • Полностью бесплатно</span>
         </div>
-        <h1>Лучшее бесплатное расширение для Modrinth — <span>Vexel</span></h1>
-        <p class="subtitle">
-          Полностью бесплатное расширение для Modrinth App: фирменный чёрно-оранжевый стиль, полная покраска интерфейса, 7 GPU-эффектов фона с автопаузой в игре, бэкапы миров в .zip, чистильщик кэша, звуки интерфейса, статистика и Minecraft-Тетрис с Топ-10 мира.
+        <h1><span data-i18n="hero_title_prefix" style="background:none;-webkit-text-fill-color:var(--text);">Лучшее бесплатное расширение для Modrinth — </span><span>Vexel</span></h1>
+        <p class="subtitle" data-i18n="hero_subtitle">
+          Полностью бесплатное расширение для Modrinth App: фирменный чёрно-оранжевый стиль, полная покраска интерфейса, 7 GPU-эффектов фона с автопаузой в игре, бэкапы миров в .zip, чистильщик кэша, звуки интерфейса, статистика и Minecraft-Тетрис с защищённым Топ-10 мира.
         </p>
         <div class="cta-row">
           <a
             id="download-btn"
             class="btn-primary"
             href="https://github.com/ddenryy/Vexel/releases/latest/download/Vexel.exe"
+            data-i18n="cta_download"
           >
             ⬇ Скачать Vexel.exe (Windows)
           </a>
@@ -399,6 +436,7 @@
             href="https://github.com/ddenryy/Vexel/releases"
             target="_blank"
             rel="noopener"
+            data-i18n="cta_releases"
           >
             Все версии на GitHub
           </a>
@@ -411,57 +449,57 @@
       <section id="features" class="features">
         <article class="card">
           <div class="card-icon">🔄</div>
-          <h3>Автообновления</h3>
-          <p>Новые версии Vexel скачиваются в фоне и устанавливаются одним кликом — больше не нужно перекачивать файл вручную.</p>
+          <h3 data-i18n="f1_title">Автообновления</h3>
+          <p data-i18n="f1_desc">Новые версии Vexel скачиваются в фоне с проверкой SHA-256 и устанавливаются одним кликом — больше не нужно перекачивать файл вручную.</p>
         </article>
         <article class="card">
           <div class="card-icon">🎨</div>
-          <h3>Полная покраска и темы</h3>
-          <p>Настройка любых кнопок, панелей, градиентов и каждой иконки меню по отдельности, плюс звуки кликов в настройках.</p>
+          <h3 data-i18n="f2_title">Полная покраска и темы</h3>
+          <p data-i18n="f2_desc">Настройка любых кнопок, панелей, градиентов и каждой иконки меню по отдельности, плюс звуки кликов в настройках.</p>
         </article>
         <article class="card">
           <div class="card-icon">✨</div>
-          <h3>7 GPU-эффектов + автопауза</h3>
-          <p>Аппаратные WebGL-шейдеры фона с реакцией на курсор автоматически ставятся на паузу, пока запущен Minecraft — 0% нагрузки в игре.</p>
+          <h3 data-i18n="f3_title">7 GPU-эффектов + автопауза</h3>
+          <p data-i18n="f3_desc">Аппаратные WebGL-шейдеры фона с реакцией на курсор автоматически ставятся на паузу, пока запущен Minecraft — 0% нагрузки в игре.</p>
         </article>
         <article class="card">
-          <div class="card-icon">🧱</div>
-          <h3>Minecraft-Тетрис и Топ-10</h3>
-          <p>Мини-игра с текстурами Minecraft, общей онлайн-таблицей Топ-10, головами скинов для Топ-3 и привязкой к твоему нику.</p>
+          <div class="card-icon">❄️</div>
+          <h3 data-i18n="f4_title">Minecraft-Тетрис и Топ-10</h3>
+          <p data-i18n="f4_desc">Мини-игра с текстурами Minecraft и Новогодней темой, защищённой онлайн-таблицей Топ-10, головами скинов Топ-3 и привязкой к твоему нику.</p>
         </article>
         <article class="card">
           <div class="card-icon">💾</div>
-          <h3>Бэкап миров и чистка кэша</h3>
-          <p>Резервная копия любого мира в .zip в один клик и безопасный чистильщик старых логов и кэша с подробным списком и подтверждением.</p>
+          <h3 data-i18n="f5_title">Бэкап миров и чистка кэша</h3>
+          <p data-i18n="f5_desc">Резервная копия любого мира в .zip в один клик и безопасный чистильщик старых логов и кэша с подробным списком и подтверждением.</p>
         </article>
         <article class="card">
           <div class="card-icon">📊</div>
-          <h3>Статистика и Discord</h3>
-          <p>Счётчик времени в игре, сборок, модов и скриншотов в библиотеке, плюс аккуратный статус Vexel в Discord.</p>
+          <h3 data-i18n="f6_title">Статистика и Discord</h3>
+          <p data-i18n="f6_desc">Счётчик времени в игре, сборок, модов и скриншотов в библиотеке, плюс аккуратный статус Vexel в Discord.</p>
         </article>
       </section>
 
       <section id="install" class="install-box">
-        <h2>Как запустить за 10 секунд</h2>
+        <h2 data-i18n="install_title">Как запустить за 10 секунд</h2>
         <div class="steps">
           <div class="step">
             <div class="step-num">1</div>
-            <p>Нажми <strong>«Скачать Vexel.exe»</strong> и сохрани файл в удобную папку (например, <code>C:\Games\Vexel</code>).</p>
+            <p data-i18n="step1">Нажми «Скачать Vexel.exe» и сохрани файл в удобную папку (например, C:\Games\Vexel).</p>
           </div>
           <div class="step">
             <div class="step-num">2</div>
-            <p>Запусти <strong>Vexel.exe</strong>. Если Windows покажет окно SmartScreen, нажми <strong>«Подробнее» → «Выполнить в любом случае»</strong>.</p>
+            <p data-i18n="step2">Запусти Vexel.exe. Если Windows покажет окно SmartScreen, нажми «Подробнее» → «Выполнить в любом случае».</p>
           </div>
           <div class="step">
             <div class="step-num">3</div>
-            <p>Готово! Все твои сборки, моды и аккаунты подхватятся автоматически, а все будущие обновления придут сами.</p>
+            <p data-i18n="step3">Готово! Все твои сборки, моды и аккаунты подхватятся автоматически, а все будущие обновления придут сами.</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      Vexel — лучшее полностью бесплатное open-source расширение для Modrinth под лицензией GNU GPL v3.0 •
+      <span data-i18n="footer_text">Vexel — лучшее полностью бесплатное open-source расширение для Modrinth под лицензией GNU GPL v3.0</span> •
       <a href="https://github.com/ddenryy/Vexel" target="_blank" rel="noopener">GitHub</a>
     </footer>
   </div>
@@ -574,37 +612,173 @@
       requestAnimationFrame(frame);
     })();
 
-    // Auto-fetch latest release metadata from GitHub
-    (async function () {
-      try {
-        const res = await fetch('https://api.github.com/repos/ddenryy/Vexel/releases/latest', {
-          headers: { Accept: 'application/vnd.github+json' },
-        });
-        if (!res.ok) return;
-        const rel = await res.json();
-        const exe = (rel.assets || []).find((a) => a.name.toLowerCase().endsWith('.exe'));
-        const badge = document.getElementById('version-badge');
-        const btn = document.getElementById('download-btn');
-        const meta = document.getElementById('release-meta');
+    // Language switcher (RU / EN) + Auto-fetch latest release metadata from GitHub
+    (function initLangAndRelease() {
+      const DICT = {
+        ru: {
+          page_title: 'Vexel — Лучшее бесплатное расширение для Modrinth',
+          nav_features: 'Возможности',
+          nav_install: 'Установка',
+          nav_releases: 'Релизы',
+          hero_title_prefix: 'Лучшее бесплатное расширение для Modrinth — ',
+          hero_subtitle:
+            'Полностью бесплатное расширение для Modrinth App: фирменный чёрно-оранжевый стиль, полная покраска интерфейса, 7 GPU-эффектов фона с автопаузой в игре, бэкапы миров в .zip, чистильщик кэша, звуки интерфейса, статистика и Minecraft-Тетрис с защищённым Топ-10 мира.',
+          cta_download: '⬇ Скачать Vexel.exe (Windows)',
+          cta_releases: 'Все версии на GitHub',
+          f1_title: 'Автообновления',
+          f1_desc:
+            'Новые версии Vexel скачиваются в фоне с проверкой SHA-256 и устанавливаются одним кликом — больше не нужно перекачивать файл вручную.',
+          f2_title: 'Полная покраска и темы',
+          f2_desc:
+            'Настройка любых кнопок, панелей, градиентов и каждой иконки меню по отдельности, плюс звуки кликов в настройках.',
+          f3_title: '7 GPU-эффектов + автопауза',
+          f3_desc:
+            'Аппаратные WebGL-шейдеры фона с реакцией на курсор автоматически ставятся на паузу, пока запущен Minecraft — 0% нагрузки в игре.',
+          f4_title: 'Minecraft-Тетрис и Топ-10',
+          f4_desc:
+            'Мини-игра с текстурами Minecraft и Новогодней темой, защищённой онлайн-таблицей Топ-10, головами скинов Топ-3 и привязкой к твоему нику.',
+          f5_title: 'Бэкап миров и чистка кэша',
+          f5_desc:
+            'Резервная копия любого мира в .zip в один клик и безопасный чистильщик старых логов и кэша с подробным списком и подтверждением.',
+          f6_title: 'Статистика и Discord',
+          f6_desc:
+            'Счётчик времени в игре, сборок, модов и скриншотов в библиотеке, плюс аккуратный статус Vexel в Discord.',
+          install_title: 'Как запустить за 10 секунд',
+          step1: 'Нажми «Скачать Vexel.exe» и сохрани файл в удобную папку (например, C:\\Games\\Vexel).',
+          step2: 'Запусти Vexel.exe. Если Windows покажет окно SmartScreen, нажми «Подробнее» → «Выполнить в любом случае».',
+          step3: 'Готово! Все твои сборки, моды и аккаунты подхватятся автоматически, а все будущие обновления придут сами.',
+          footer_text: 'Vexel — лучшее полностью бесплатное open-source расширение для Modrinth под лицензией GNU GPL v3.0',
+        },
+        en: {
+          page_title: 'Vexel — Best Free Open-Source Modrinth Extension',
+          nav_features: 'Features',
+          nav_install: 'Install',
+          nav_releases: 'Releases',
+          hero_title_prefix: 'The best free extension for Modrinth — ',
+          hero_subtitle:
+            'Completely free open-source extension for Modrinth App: full UI & icon recoloring, 7 GPU WebGL background effects with auto-pause in-game, 1-click .zip world backups, safe cache cleaner, UI click sounds, stats, and Minecraft Tetris with a protected global Top-10.',
+          cta_download: '⬇ Download Vexel.exe (Windows)',
+          cta_releases: 'All Releases on GitHub',
+          f1_title: 'Auto-Updates',
+          f1_desc:
+            'New Vexel releases download in the background with mandatory SHA-256 verification and install in one click.',
+          f2_title: 'Full UI Recoloring & Themes',
+          f2_desc:
+            'Customize every button, panel, gradient, and sidebar icon individually, plus share themes via VEXEL1 codes and UI click sounds.',
+          f3_title: '7 GPU Effects + Auto-Pause',
+          f3_desc:
+            'Hardware-accelerated WebGL shaders with cursor reaction automatically pause while Minecraft is running — 0% FPS impact.',
+          f4_title: 'Minecraft Tetris & Top-10',
+          f4_desc:
+            'Built-in Tetris with Minecraft & New Year themes, server-protected global Top-10 leaderboard, Top-3 skin heads, and anti-cheat.',
+          f5_title: 'World Backups & Cache Cleaner',
+          f5_desc:
+            'One-click .zip world backups and a safe cache cleaner for old logs, crash reports, and thumbnails with full confirmation.',
+          f6_title: 'Stats & Discord Status',
+          f6_desc:
+            'Library counters for playtime, instances, mods, and screenshots, plus clean Vexel Rich Presence in Discord.',
+          install_title: 'Get started in 10 seconds',
+          step1: 'Click "Download Vexel.exe" and save the file to any folder (e.g. C:\\Games\\Vexel).',
+          step2: 'Run Vexel.exe. If Windows SmartScreen appears, click "More info" → "Run anyway".',
+          step3: 'Done! All your Modrinth instances, mods, and accounts are detected automatically, and future updates arrive on their own.',
+          footer_text: 'Vexel — completely free open-source extension for Modrinth under GNU GPL v3.0',
+        },
+      };
 
-        if (rel.tag_name && badge) {
-          badge.textContent = `Последняя версия: ${rel.tag_name} • Полностью бесплатно • Автообновления`;
-        }
-        if (
-          exe &&
-          btn &&
-          typeof exe.browser_download_url === 'string' &&
-          exe.browser_download_url.startsWith('https://github.com/ddenryy/Vexel/releases/download/')
-        ) {
-          btn.href = exe.browser_download_url;
-          const mb = exe.size ? (exe.size / (1024 * 1024)).toFixed(1) : null;
-          if (mb && meta) {
-            meta.textContent = `Windows 10 / 11 (64-bit) • ${mb} МБ • Портативный запуск • Автообновления включены`;
-          }
+      const releaseInfo = { tag: 'v1.0.9', mb: null };
+      let currentLang = 'ru';
+      try {
+        const saved = localStorage.getItem('vexel-site-lang');
+        if (saved === 'ru' || saved === 'en') {
+          currentLang = saved;
+        } else if (navigator.language && !/^(ru|be|kk)/i.test(navigator.language)) {
+          currentLang = 'en';
         }
       } catch {
-        // fallback URL already set
+        // ignore storage errors
       }
+
+      function renderReleaseMeta() {
+        const badge = document.getElementById('version-badge');
+        const meta = document.getElementById('release-meta');
+        if (badge) {
+          badge.textContent =
+            currentLang === 'ru'
+              ? `Последняя версия: ${releaseInfo.tag} • Полностью бесплатно • Автообновления`
+              : `Latest version: ${releaseInfo.tag} • 100% Free • Auto-updates`;
+        }
+        if (meta) {
+          if (releaseInfo.mb) {
+            meta.textContent =
+              currentLang === 'ru'
+                ? `Windows 10 / 11 (64-bit) • ${releaseInfo.mb} МБ • Портативный запуск • Автообновления включены`
+                : `Windows 10 / 11 (64-bit) • ${releaseInfo.mb} MB • Portable launch • Auto-updates enabled`;
+          } else {
+            meta.textContent =
+              currentLang === 'ru'
+                ? 'Windows 10 / 11 (64-bit) • Портативный запуск без установки • Все сборки Modrinth App подхватываются автоматически'
+                : 'Windows 10 / 11 (64-bit) • Portable launch, no installer • All Modrinth App instances detected automatically';
+          }
+        }
+      }
+
+      function applyLang(lang) {
+        currentLang = lang === 'en' ? 'en' : 'ru';
+        document.documentElement.lang = currentLang;
+        const pack = DICT[currentLang];
+        document.title = pack.page_title;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && pack[key]) el.textContent = pack[key];
+        });
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+        });
+        renderReleaseMeta();
+        try {
+          localStorage.setItem('vexel-site-lang', currentLang);
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLang(btn.getAttribute('data-lang') || 'ru');
+        });
+      });
+
+      applyLang(currentLang);
+
+      (async function fetchLatest() {
+        try {
+          const res = await fetch('https://api.github.com/repos/ddenryy/Vexel/releases/latest', {
+            headers: { Accept: 'application/vnd.github+json' },
+          });
+          if (!res.ok) return;
+          const rel = await res.json();
+          const exe = (rel.assets || []).find((a) => a.name.toLowerCase().endsWith('.exe'));
+          const btn = document.getElementById('download-btn');
+
+          if (rel.tag_name) {
+            releaseInfo.tag = rel.tag_name;
+          }
+          if (
+            exe &&
+            btn &&
+            typeof exe.browser_download_url === 'string' &&
+            exe.browser_download_url.startsWith('https://github.com/ddenryy/Vexel/releases/download/')
+          ) {
+            btn.href = exe.browser_download_url;
+            if (exe.size) {
+              releaseInfo.mb = (exe.size / (1024 * 1024)).toFixed(1);
+            }
+          }
+          renderReleaseMeta();
+        } catch {
+          // fallback URL already set
+        }
+      })();
     })();
   </script>
 </body>
